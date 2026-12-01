@@ -215,6 +215,15 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Patch custom app name, server, and key
+        shell: bash
+        env:
+          APP_NAME_CUSTOM: "ATechDesk"
+        run: |
+          sed -i "s|\"RustDesk\".to_owned()|\"${APP_NAME_CUSTOM}\".to_owned()|g" libs/hbb_common/src/config.rs
+          sed -i "s|\"rs-ny.rustdesk.com\"|\"${RENDEZVOUS_SERVER}\"|g" libs/hbb_common/src/config.rs
+          sed -i "s|pub const RS_PUB_KEY: .*|pub const RS_PUB_KEY: \&'static str = \"${RS_PUB_KEY}\";|g" libs/hbb_common/src/config.rs
+
       - name: Restore bridge files
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
