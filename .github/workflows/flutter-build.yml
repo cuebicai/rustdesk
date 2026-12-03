@@ -224,6 +224,11 @@ jobs:
           sed -i "s|\"rs-ny.rustdesk.com\"|\"${RENDEZVOUS_SERVER}\"|g" libs/hbb_common/src/config.rs
           sed -i "s|pub const RS_PUB_KEY: .*|pub const RS_PUB_KEY: \&'static str = \"${RS_PUB_KEY}\";|g" libs/hbb_common/src/config.rs
 
+      - name: Hide powered-by
+        shell: bash
+        run: |
+          sed -i "s|bind.mainGetBuildinOption(key: \"hide-powered-by-me\") == 'Y'|true|g" flutter/lib/common.dart
+
       - name: Restore bridge files
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
